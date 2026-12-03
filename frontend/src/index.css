@@ -1,0 +1,446 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* KNOWA — carbon stage, signal orange, electric teal */
+:root {
+  --ink: #f2eee6;
+  --paper: #0a0908;
+  --mist: #2a2622;
+  --surface: #141210;
+  --surface-elevated: #1a1816;
+  --muted: #9a948a;
+  --teal: #00c8b4;
+  --teal-soft: #0a3330;
+  --coral: #ff5a1f;
+  --coral-soft: #3a1a10;
+  --amber: #f5b838;
+  --amber-soft: #3d2b0f;
+  --blue: #4a7fbe;
+  --ring: #00c8b4;
+  --speed-fast: 150ms;
+  --speed-normal: 200ms;
+  --speed-slow: 350ms;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: Syne, ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--teal) 40%, transparent);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0s !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .page {
+    @apply p-6 md:p-8 lg:px-10 lg:py-8 max-w-content mx-auto w-full animate-page-in;
+  }
+
+  .page-kicker {
+    @apply text-[11px] font-semibold tracking-[0.16em] uppercase text-teal mb-2;
+  }
+
+  .page-title {
+    @apply font-display text-3xl md:text-[2.15rem] font-semibold text-ink tracking-tight;
+  }
+
+  .page-sub {
+    @apply mt-1.5 text-[15px] max-w-xl leading-relaxed;
+    color: var(--muted);
+  }
+
+  .page-header {
+    @apply flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8;
+  }
+
+  .surface {
+    @apply bg-surface border border-mist rounded-control;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-control transition-colors duration-150 disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-teal text-paper font-semibold hover:bg-[#00b3a1]
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    @apply btn bg-transparent text-ink border border-mist hover:border-teal/50 hover:text-teal;
+  }
+
+  .btn-ghost {
+    @apply btn hover:bg-mist/40;
+    color: var(--muted);
+  }
+
+  .btn-ghost:hover {
+    color: var(--ink);
+  }
+
+  .btn-danger {
+    @apply btn text-coral border border-coral/40 hover:bg-coral-soft;
+  }
+
+  .input {
+    @apply w-full px-3.5 py-2.5 rounded-control border border-mist bg-paper text-ink
+      focus:outline-none focus:ring-2 focus:ring-teal/35 focus:border-teal;
+  }
+
+  .input::placeholder {
+    color: color-mix(in srgb, var(--muted) 80%, transparent);
+  }
+
+  select.input option {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 text-xs font-medium rounded-control tracking-wide;
+  }
+
+  .empty-state {
+    @apply border border-mist px-8 py-12 md:px-12 text-center rounded-control;
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
+  }
+
+  /* Business Decision Intelligence Design Tokens */
+  .decision-card {
+    @apply bg-surface border border-mist rounded-control p-5 transition-all duration-200;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+  .decision-card:hover {
+    border-color: color-mix(in srgb, var(--teal) 45%, var(--mist));
+    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.4), 0 0 0 1px color-mix(in srgb, var(--teal) 15%, transparent);
+    transform: translateY(-2px);
+  }
+  .decision-card-urgent {
+    border-left: 3px solid var(--coral);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--coral) 4%, var(--surface)), var(--surface));
+  }
+  .decision-card-urgent:hover {
+    border-color: color-mix(in srgb, var(--coral) 55%, var(--mist));
+    border-left-color: var(--coral);
+    box-shadow: 0 8px 24px -6px rgba(255, 90, 31, 0.15);
+  }
+  .decision-card-completed {
+    opacity: 0.72;
+    background: color-mix(in srgb, var(--surface) 60%, var(--paper));
+  }
+  .decision-card-completed:hover {
+    opacity: 0.95;
+    transform: none;
+  }
+  .decision-card-elevated {
+    background: var(--surface-elevated);
+    box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.35);
+  }
+
+  .decision-hero {
+    @apply bg-surface border border-mist rounded-control p-6 md:p-8;
+    background: radial-gradient(ellipse 90% 60% at 0% 0%, color-mix(in srgb, var(--teal) 10%, transparent), transparent 60%), var(--surface);
+    box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.3);
+  }
+
+  .evidence-drawer {
+    @apply bg-paper border border-mist rounded-control p-4 mt-3 text-xs leading-relaxed;
+  }
+
+  /* Semantic status pills with high readability */
+  .status-pill-safe {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-teal-soft/80 border border-teal/40 text-teal;
+  }
+
+  .status-pill-caution {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-[#3d2b0f]/80 border border-[#e5a00d]/40 text-[#f5b838];
+  }
+
+  .status-pill-risk {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-coral-soft/80 border border-coral/40 text-coral;
+  }
+
+  .status-pill-info {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-mist/60 border border-mist text-ink;
+  }
+
+  /* Scenario Delta Badges */
+  .scenario-delta-positive {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded bg-teal-soft text-teal border border-teal/30;
+  }
+
+  .scenario-delta-negative {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold rounded bg-coral-soft text-coral border border-coral/30;
+  }
+
+  .scenario-delta-neutral {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded bg-mist/60 text-muted border border-mist;
+  }
+
+  .shell-stage {
+    background:
+      radial-gradient(
+        ellipse 70% 50% at 8% 0%,
+        color-mix(in srgb, var(--teal) 14%, transparent),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse 55% 40% at 100% 8%,
+        color-mix(in srgb, var(--coral) 8%, transparent),
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse 50% 35% at 70% 100%,
+        color-mix(in srgb, var(--teal) 6%, transparent),
+        transparent 55%
+      );
+  }
+
+  .stage-grid,
+  .auth-grid {
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--mist) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--mist) 55%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 75% 70% at 40% 45%, black 20%, transparent 75%);
+  }
+
+  .case-brief-stage {
+    @apply border border-mist overflow-hidden;
+    background:
+      radial-gradient(
+        ellipse 90% 70% at 0% 0%,
+        color-mix(in srgb, var(--teal) 12%, transparent),
+        transparent 55%
+      ),
+      var(--surface);
+  }
+
+  .case-brief-stage .trust-band {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    border-top: 1px solid var(--mist);
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .case-brief-stage .trust-band-compact {
+    padding-bottom: 0.75rem;
+  }
+
+  .case-brief-detail > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .case-brief-detail > summary {
+    list-style: none;
+  }
+
+  @media (min-width: 768px) {
+    .case-brief-stage .trust-band {
+      padding: 1rem 1.5rem 1.5rem;
+    }
+
+    .case-brief-stage .trust-band-compact {
+      padding-bottom: 1rem;
+    }
+  }
+
+  .org-pulse {
+    @apply mb-8 border border-mist overflow-hidden;
+    background: color-mix(in srgb, var(--surface) 40%, transparent);
+  }
+
+  .org-pulse-cell {
+    @apply px-4 py-3.5 block transition-colors duration-150;
+    background: var(--paper);
+  }
+
+  .org-pulse-cell:hover {
+    background: color-mix(in srgb, var(--mist) 35%, var(--paper));
+  }
+
+  .data-table {
+    @apply w-full text-sm;
+  }
+
+  .data-table th {
+    @apply px-3 py-2.5 text-left font-medium border-b border-mist bg-surface;
+    color: var(--muted);
+  }
+
+  .data-table td {
+    @apply px-3 py-2.5 border-b border-mist text-ink;
+  }
+
+  .data-table tr:hover td {
+    background: color-mix(in srgb, var(--mist) 55%, transparent);
+  }
+
+  .trust-band {
+    @apply surface p-5 md:p-6;
+  }
+
+  .skeleton {
+    @apply bg-mist/70 rounded-control animate-pulse;
+  }
+
+  .home-flow-row,
+  .list-row-in {
+    animation: list-row-in 0.45s ease-out both;
+  }
+
+  /* Opacity-only — safe on <tr> (transform breaks table layout) */
+  .list-row-fade {
+    animation: list-row-fade 0.35s ease-out both;
+  }
+
+  .auth-fade-in,
+  .stage-fade-in {
+    animation: stage-fade-in 0.55s ease-out both;
+  }
+
+  .case-open {
+    animation: case-open 0.3s ease-out both;
+  }
+
+  .auth-cta,
+  .cta-lift {
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  .auth-cta:hover:not(:disabled),
+  .cta-lift:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes list-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes list-row-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stage-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes case-open {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Toast Animations */
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-slide-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+.toast-enter {
+  animation: toast-slide-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast-exit {
+  animation: toast-slide-out 0.22s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
+/* Shimmer animation for loading skeletons */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, var(--mist) 0%, var(--surface-elevated) 50%, var(--mist) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
